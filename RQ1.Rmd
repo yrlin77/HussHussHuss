@@ -1,0 +1,26 @@
+---
+title: "RQ1"
+output: html_document
+date: "2026-12-11"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Conduct a binomial regression (hint: glm() function) to assess
+Whether individuals with on-going health issues believe their condition will get worse while waiting for treatment.
+i chose belief as the output and Physical and mental health as the predicting dependent variable.
+ 
+Using the summary results, it is conclusive that presence of mental health issues significanty may be a predictive factor for their belief that there condition will worsen while waiting (p= 0.048) and physical health has no statistically significance results for effect on prediction of their belief that there condition will worsen while waiting (p= 0.2)
+
+```{r}
+str(alldata)
+alldata$Belief<- as.factor(alldata$Belief)
+alldata$PH<- as.factor(alldata$PH)
+alldata$MH<- as.factor(alldata$MH)
+str(alldata)
+predictivemodel<- glm(Belief~MH+PH,data= alldata, family=binomial(link="logit"))
+summary(predictivemodel)
+```
+
