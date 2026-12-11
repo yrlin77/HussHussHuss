@@ -1,0 +1,13 @@
+---
+title: "report"
+author: "hjo31"
+date: "2026-12-11"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+Our data entry was via spreadsheet. We had to harmonised our data due to the way it was collected. All the “Non response” on the gender column were recorded as “NA”. However, we reached a conclusion on our final dataset. After this process, we commenced the cleaning of our data and this was shared via email.
+We created a repository, which was done by one of the team members. We had a challenge with pulling and pushing initially. However, we were able to resolves this through identifying and communication effectively. We realized that we must “pull” before committing as this will avoid any form of error.
