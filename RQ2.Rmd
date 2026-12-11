@@ -1,0 +1,72 @@
+---
+title: "RQ2"
+author: "HussHussHuss"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r import the data}
+library("here")
+library("openxlsx")
+A <- read.xlsx(xlsxFile=here("A.xlsx"))
+B <- read.xlsx(xlsxFile=here("B.xlsx"))
+P <- read.xlsx(xlsxFile=here("P.xlsx"))
+SouthEast <- read.xlsx(xlsxFile=here("SouthEast.xlsx"))
+TEAM_DATA <- read.csv("team_data.csv")
+
+colnames(SouthEast)[2] <- "PH"
+colnames(SouthEast)[3] <- "MH"
+SouthEast <- SouthEast[, -9]
+
+A$Region <- rep("A", nrow(A))
+B$Region <- rep("B", nrow(B))
+
+SouthEast$PH[SouthEast$PH=="YES"] <- "Y"
+SouthEast$PH[SouthEast$PH=="NO"] <- "N"
+TEAM_DATA <- TEAM_DATA[, -1]
+colnames(TEAM_DATA) <- c("Age", "Gender", "PH", "Belief","MH")
+TEAM_DATA$Region <- rep("Z", nrow(TEAM_DATA))
+TEAM_DATA$Smoker <- rep(NA, nrow(TEAM_DATA))
+TEAM_DATA$SESS <- rep(NA, nrow(TEAM_DATA))
+
+TEAM_DATA$PH[TEAM_DATA$PH=="yes-often"] <- "Y"
+TEAM_DATA$PH[TEAM_DATA$PH=="yes-sometimes"] <- "Y"
+TEAM_DATA$PH[TEAM_DATA$PH=="no"] <- "N"
+
+TEAM_DATA$MH[TEAM_DATA$MH=="yes"] <- "Y"
+TEAM_DATA$MH[TEAM_DATA$MH=="no"] <- "N"
+
+TEAM_DATA$Belief[TEAM_DATA$Belief=="yes"] <- "Y"
+TEAM_DATA$Belief[TEAM_DATA$Belief=="no"] <- "N"
+
+colnames(SouthEast)[6] <- "SES5"
+colnames(A)[7] <- "SES5"
+colnames(B)[7] <- "SES5"
+colnames(TEAM_DATA)[8] <- "SES5"
+colnames(P)[7] <- "SES5"
+
+alldata <- merge(A, B, all=TRUE)
+alldata <- merge(P, alldata, all=TRUE)
+alldata <- merge(SouthEast, alldata, all=TRUE)
+alldata <- merge(TEAM_DATA, alldata, all=TRUE)
+
+alldata$PH[alldata$PH=="No"] <- "N"
+alldata$PH[alldata$PH=="Yes"] <- "Y"
+```
+
+Investigate the prevalence:
+
+```{r summary}
+summary(alldata)
+summary(as.factor(alldata$PH))
+summary(as.factor(alldata$MH))
+```
+76 out of 443 have physical health issues.
+140 out of 443 have mental health issues.
+
+
