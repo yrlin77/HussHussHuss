@@ -54,5 +54,9 @@ alldata <- merge(A, B, all=TRUE)
 alldata <- merge(P, alldata, all=TRUE)
 alldata <- merge(SouthEast, alldata, all=TRUE)
 alldata <- merge(TEAM_DATA, alldata, all=TRUE)
+
+alldata$PH[alldata$PH=="No"] <- "N"
+alldata$PH[alldata$PH=="Yes"] <- "Y"
 ```
+
 
